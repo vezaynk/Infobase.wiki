@@ -25,6 +25,9 @@ The back-end is written using .NET's C#. It is in essence a nicer Java with slig
 ## Entity Framework
 [Entity Framework](https://docs.microsoft.com/en-us/ef/core/) is the standard-issue ORM which is used in any sort of database-backed back-ends.
 
+## ReactJS.NET
+[ReactJS.NET](https://reactjs.net/) is Facebook's solution to server-side rendering React in .NET. It's documentation is lacking, aim to base yourself off existing code.
+
 ## .NET Core
 All of the above is powered by .NET Core which is a variant of the .NET Framework which is not limited to running in Windows.
 
