@@ -1,4 +1,4 @@
-To be fully productive with the Infobase project, one must be acquainted with the stack used. This page is closer to an enumeration of technologies used than anything else.
+To be fully productive with the Infobase project, one must be acquainted with the stack used. This page is closer to an enumeration of technologies used than anything else. The technologies will have a page added for them if further information is needed.
 
 # Front-End
 ## Web Experience Toolkit
