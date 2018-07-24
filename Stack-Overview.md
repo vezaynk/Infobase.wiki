@@ -37,3 +37,7 @@ The aforementioned database is [Microsoft's SQL Server](https://www.microsoft.co
 
 ## Alternatives
 There is a few dozen alternatives to SQL Server which are probably just as good for this use-case such as MySQL or PostgreSQL. Entity Framework aims to be database-agnostic. If there would be a reason to switch database providers, the only difficulty would be re-writing the import scripts.
+
+# Building
+## Webpack
+The only real building tool outside of what .NET does automatically is [Webpack 4](https://webpack.js.org/). Knowing how to configure it is completely unnecessary, the only thing that matters is to know what it does and how to run it. There is very little reason for the configuration to change.
