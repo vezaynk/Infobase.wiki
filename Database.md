@@ -446,3 +446,5 @@ The first table would be stored exactly as you see it while the latter would be 
 </tr>
 </tbody>
 </table>
+
+The "Info" columns can in effect be any number of columns, they are usually used to store purely numeric data.
