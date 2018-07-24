@@ -12,7 +12,91 @@ The above visual may not be helpful, but it will be a good reference point once 
 The first relationship, and the most important one is the hierarchical one. A single Activity contains multiple Indicator Groups, each of which contain a Life Course and so on until we reach the point. Each given element has a single parent and one or more children (except the extremes, obviously).
 
 # Translation Relationships
-TODO
+![Translations](https://i.imgur.com/7PqpeQJ.png)
+The type of relationship between each item and it's translations is M-M (Many-To-Many). This means that a single item can have multiple translations as well as that a single translations can belong to multiple items. This method allows us to maximize the re-usage of text. This is done to allow the Infobase to support an indeterminate number of languages without ever modifying the schema. 
+
+Roughly speaking, the Translations table would look as follows:
+
+<table>
+<thead>
+<tr>
+<th colspan="3">Translation</th>
+</tr>
+<tr>
+<th>TranslationId</th>
+<th>LanguageCode</th>
+<th>Text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>EN</td>
+<td>Hello World</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FR</td>
+<td>Bonjour Monde</td>
+</tr>
+<tr>
+<td>3</td>
+<td>EN</td>
+<td>Goodbye</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FR</td>
+<td>Au Revoir</td>
+</tr>
+</tbody>
+</table>
+
+And would be leveraged using a join table for every property needing a translation (anything except numbers, really).
+
+<table>
+<thead>
+<tr>
+<th colspan="2">ActivityNameTranslation</th>
+</tr>
+<tr>
+<th>ActivityId</th>
+<th>TranslationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr>
+<th colspan="2">IndicatorGroupNameTranslation</th>
+</tr>
+<tr>
+<th>IndicatorGroupId</th>
+<th>TranslationId</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
 
 # From Table to Graph
 
