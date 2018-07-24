@@ -16,6 +16,214 @@ TODO
 
 # From Table to Graph
 
-I hope that my (lack of) drawing skills does not make the illustration lose meaning. Think of the process as cutting the table at each level. This approach cleanly isolates each child to only a single parent.
+The process to go from a table to a graph-like structure requires something more than simple normalization. Essentially, the table has to be cut up and have all set-specific info joined together. It is not a simple concept to explain a table visuals help immensely:
 
-[Add White Board Drawing]()
+> Large contents, click to expand
+
+<details>
+<summary><b>Before</b></summary>
+<table>
+<thead>
+<tr>
+<th>Activity Info</th>
+<th>Indicator Group Info</th>
+<th>Life Course Info</th>
+<th>Point Info</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activity 1</td>
+<td>Indicator Group 1</td>
+<td>Life Course 1</td>
+<td>Point 1</td>
+</tr>
+<tr>
+<td>Activity 1</td>
+<td>Indicator Group 1</td>
+<td>Life Course 1</td>
+<td>Point 2</td>
+</tr>
+<tr>
+<td>Activity 1</td>
+<td>Indicator Group 1</td>
+<td>Life Course 2</td>
+<td>Point 3</td>
+</tr>
+<tr>
+<td>Activity 1</td>
+<td>Indicator Group 1</td>
+<td>Life Course 2</td>
+<td>Point 4</td>
+</tr>
+<tr>
+<td>Activity 1</td>
+<td>Indicator Group 1</td>
+<td>Life Course 2</td>
+<td>Point 5</td>
+</tr>
+<tr>
+<td>Activity 1</td>
+<td>Indicator Group 2</td>
+<td>Life Course 3</td>
+<td>Point 6</td>
+</tr>
+<tr>
+<td>Activity 1</td>
+<td>Indicator Group 2</td>
+<td>Life Course 3</td>
+<td>Point 7</td>
+</tr>
+<tr>
+<td>Activity 1</td>
+<td>Indicator Group 2</td>
+<td>Life Course 4</td>
+<td>Point 8</td>
+</tr>
+<tr>
+<td>Activity 1</td>
+<td>Indicator Group 2</td>
+<td>Life Course 4</td>
+<td>Point 9</td>
+</tr>
+<tr>
+<td>Activity 2</td>
+<td>Indicator Group 3</td>
+<td>Life Course 5</td>
+<td>Point 10</td>
+</tr>
+<tr>
+<td>Activity 2</td>
+<td>Indicator Group 3</td>
+<td>Life Course 5</td>
+<td>Point 11</td>
+</tr>
+<tr>
+<td>Activity 2</td>
+<td>Indicator Group 3</td>
+<td>Life Course 6</td>
+<td>Point 12</td>
+</tr>
+<tr>
+<td>Activity 2</td>
+<td>Indicator Group 3</td>
+<td>Life Course 6</td>
+<td>Point 13</td>
+</tr>
+<tr>
+<td>Activity 2</td>
+<td>Indicator Group 3</td>
+<td>Life Course 6</td>
+<td>Point 14</td>
+</tr>
+<tr>
+<td>Activity 2</td>
+<td>Indicator Group 4</td>
+<td>Life Course 7</td>
+<td>Point 15</td>
+</tr>
+<tr>
+<td>Activity 2</td>
+<td>Indicator Group 4</td>
+<td>Life Course 7</td>
+<td>Point 16</td>
+</tr>
+<tr>
+<td>Activity 2</td>
+<td>Indicator Group 4</td>
+<td>Life Course 8</td>
+<td>Point 17</td>
+</tr>
+<tr>
+<td>Activity 2</td>
+<td>Indicator Group 4</td>
+<td>Life Course 8</td>
+<td>Point 18</td>
+</tr>
+</tbody>
+</table>
+</details>
+
+<details>
+<summary><b>After</b></summary>
+<table>
+<thead>
+<tr>
+<th>Activity Info</th>
+<th>Indicator Group Info</th>
+<th>Life Course Info</th>
+<th>Point Info</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="9">Activity 1</td>
+<td rowspan="5">Indicator Group 1</td>
+<td rowspan="2">Life Course 1</td>
+<td>Point 1</td>
+</tr>
+<tr>
+<td>Point 2</td>
+</tr>
+<tr>
+<td rowspan="3">Life Course 2</td>
+<td>Point 3</td>
+</tr>
+<tr>
+<td>Point 4</td>
+</tr>
+<tr>
+<td>Point 5</td>
+</tr>
+<tr>
+<td rowspan="4">Indicator Group 2</td>
+<td rowspan="2">Life Course 3</td>
+<td>Point 6</td>
+</tr>
+<tr>
+<td>Point 7</td>
+</tr>
+<tr>
+<td rowspan="2">Life Course 4</td>
+<td>Point 8</td>
+</tr>
+<tr>
+<td>Point 9</td>
+</tr>
+<tr>
+<td rowspan="9">Activity 2</td>
+<td rowspan="5">Indicator Group 3</td>
+<td rowspan="2">Life Course 5</td>
+<td>Point 10</td>
+</tr>
+<tr>
+<td>Point 11</td>
+</tr>
+<tr>
+<td rowspan="3">Life Course 6</td>
+<td>Point 12</td>
+</tr>
+<tr>
+<td>Point 13</td>
+</tr>
+<tr>
+<td>Point 14</td>
+</tr>
+<tr>
+<td rowspan="4">Indicator Group 4</td>
+<td rowspan="2">Life Course 7</td>
+<td>Point 15</td>
+</tr>
+<tr>
+<td>Point 16</td>
+</tr>
+<tr>
+<td rowspan="2">Life Course 8</td>
+<td>Point 17</td>
+</tr>
+<tr>
+<td>Point 18</td>
+</tr>
+</tbody>
+</table>
+</details>
