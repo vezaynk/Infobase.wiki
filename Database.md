@@ -227,3 +227,5 @@ The process to go from a table to a graph-like structure requires something more
 </tbody>
 </table>
 </details>
+
+TODO: Expand upon graph structure
