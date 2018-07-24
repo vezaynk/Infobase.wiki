@@ -12,3 +12,9 @@ TODO
 
 ## Create Views
 TODO
+
+# Building Assets with Webpack
+Webpack is intended to handle everything related to the front-end which is outside of MVC's realm of responsibility. In the root of the project directory, execute `webpack` to build assets.
+
+# Running
+Finally, run `dotnet run` or use the Visual Studio debugger to run the application. It will be accessible on `http://localhost:8080`.
