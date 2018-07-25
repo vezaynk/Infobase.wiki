@@ -4,7 +4,7 @@ The Database used is SQL Server. It is not a hard dependency and may be replaced
 The database design is complex due two featuring 2 kinds of relationships at the same time, all the time. 
 ![All the tables](https://i.imgur.com/Z9B8wnu.png)
 
-The above visual may not be helpful, but it will be a good reference point once the relationships are understood. This page features the PASS data set, other data sets will may have minor differences.
+The above visual may not be immediately helpful, but it will be a good reference point once the relationships are understood. Note that this page features a non-up-to-date design of the PASS data set; while the general relationships are the same, the fields are not. 
 
 # Hierarchical Relationships
 ![Hierarchy](https://i.imgur.com/PFrTHQd.png)
