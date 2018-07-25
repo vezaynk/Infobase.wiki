@@ -1,3 +1,5 @@
+_This page deals exclusively with the design of the data_
+
 The Database used is SQL Server. It is not a hard dependency and may be replaced with little difficulty. Furthermore, there can be a mix of database engines used. Entity Framework is responsible for handling all the details; both schema and querying.
 
 # Design
