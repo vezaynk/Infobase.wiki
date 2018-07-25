@@ -5,7 +5,7 @@ Refer to the [[Stack Overview]] to see what needs to be installed. If something 
 
 # Preparing the Database
 ## Create new Datatool Database
-Produce the database tables as outlined on the [[Database]] page. This may be facilitated using the existing [[Database Import Scripts]].
+Produce the database tables as outlined on the [[Database]] page. This may be facilitated using the existing [Database Import Scripts](https://github.com/knyzorg/Infobase/tree/master/SQL%20Scripts/PASS).
 
 ## Configure Entity Framework
 TODO
