@@ -3,7 +3,7 @@ _This page deals exclusively with the design of the data_
 The Database used is SQL Server. It is not a hard dependency and may be replaced with little difficulty. Furthermore, there can be a mix of database engines used. Entity Framework is responsible for handling all the details; both schema and querying.
 
 # Design
-The database design is complex due two featuring 2 kinds of relationships at the same time, all the time. 
+The database design is complex due two featuring all 3 kinds of relationships at the same time, all the time. 
 ![All the tables](https://i.imgur.com/Z9B8wnu.png)
 
 The above visual may not be immediately helpful, but it will be a good reference point once the relationships are understood. Note that this page features a non-up-to-date design of the PASS data set; while the general relationships are the same, the fields are not. 
@@ -11,7 +11,7 @@ The above visual may not be immediately helpful, but it will be a good reference
 # Hierarchical Relationships
 ![Hierarchy](https://i.imgur.com/PFrTHQd.png)
 
-The first relationship, and the most important one is the hierarchical one. A single Activity contains multiple Indicator Groups, each of which contain a Life Course and so on until we reach the point. Each given element has a single parent and one or more children (except the extremes, obviously).
+The first relationship, and the most important one is the hierarchical one. A single Activity contains multiple Indicator Groups, each of which contain a Life Course and so on until we reach the lowest possible unit. Each given element has a single parent and one or more children (except the extremes, obviously); this is commonly understood was a 1-M (One-to-Many) relationship.
 
 # Translation Relationships
 ![Translations](https://i.imgur.com/7PqpeQJ.png)
@@ -99,6 +99,13 @@ And would be leveraged using a join table for every property needing a translati
 </tr>
 </tbody>
 </table>
+
+# Default Relationships
+The last kind of relationship is a 1-1 (One-to-One). It associates parents with a single (or null) child which is to be selected if the lower level is not specified.
+
+The default columns are constructed such that the Measure receives the ID of the first Strata under it or null if there is none under it. After that, the hierarchy is walked upwards, assigning the first ID of the bottom level to the upper level under the condition that it's default is not null.
+
+This system is able to either guarantee that there is no dead end node in the graph or to provide a clear path from any level to the bottom-most without wasting queries. 
 
 # From Table to Graph
 
