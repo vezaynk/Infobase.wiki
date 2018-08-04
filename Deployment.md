@@ -10,7 +10,8 @@ While you may be able to find a copy of this project laying around on a shared d
 If you are unfamiliar with how git works, please refer to [the official manual](https://git-scm.com/doc).
 
 # Setting Up a Development Environment
-# Retrieving NuGet Dependencies
+## Dependencies
+### Retrieving NuGet Dependencies
 While this step is in theory optional as it gets ran automatically when needed, it is good to be aware of NuGet dependencies to be a thing.
 
 ```
@@ -24,14 +25,14 @@ While this step is in theory optional as it gets ran automatically when needed, 
 
 The packages are installed globally, such that multiple copies of the same project do not needlessly duplicate their dependencies (unlike npm).
 
-# Install NPM Dependencies
+### Install NPM Dependencies
 The front-end requires a number of JavaScript packages which can be installed through npm:
 
 ```
 >> npm install
 ```
 
-# Setup Flow Type-Checking
+## Setup Flow Type-Checking
 To enable Flow's static type checking, you will need the library definitions for the used packages which can be installed using Flow Typed.
 
 ```
@@ -46,7 +47,7 @@ Now you may run flow to make sure there are no errors in the project:
 Found 0 errors
 ```
 
-# Building Bundles
+## Building and Bundling
 Now the JavaScript is full of JSX and scattered over dozens of files. It is necessary to bundle it all into a single plain JavaScript file using Webpack.
 
 ```
