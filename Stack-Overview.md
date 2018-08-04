@@ -12,6 +12,12 @@ The toolkit is built around [Bootstrap 4](https://getbootstrap.com/docs/4.0/gett
 ## React
 [React](https://reactjs.org/) is used anytime there is a data-driven interface. There exist a plethora of tutorials around it. It is a fundamentally simple technology but a strong JavaScript (ES6) background is needed.
 
+## Redux
+[Redux](https://redux.js.org/) is the de facto store layer in the React ecosystem. While it can be replaced using the new React Context API for our purposes, thinking in Redux is easier as the rendering and the state management become strongly decoupled and communicate only through explicit channels.
+
+## Flow
+[Flow](https://flow.org/) is a static type checker for JavaScript which integrates nicely with React. It catches errors early during develop-time. Ideally, the code-base will eventually reach 100% code coverage with Flow, but any amount is good.
+
 ## D3
 [D3.js](https://d3js.org/) is PHAC's defacto choice for building any sort of visualizations. It must be used for any sort of visualizations lest this section get any longer.
 
@@ -41,3 +47,6 @@ There is a few dozen alternatives to SQL Server which are probably just as good 
 # Building
 ## Webpack
 The only real building tool outside of what .NET does automatically is [Webpack 4](https://webpack.js.org/). Knowing how to configure it is completely unnecessary, the only thing that matters is to know what it does and how to run it. There is very little reason for the configuration to change.
+
+## Babel
+[Babel](https://babeljs.io/) is just there to do things Webpack cannot do on it's own, mainly stripping out Flow's typings.
