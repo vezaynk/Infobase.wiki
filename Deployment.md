@@ -71,3 +71,19 @@ Produce the database tables as outlined on the [[Database Architecture]] page. T
 
 # Running
 Finally, run `dotnet run` or use the Visual Studio debugger to run the application. It will be accessible on `http://localhost:8080`.
+
+A custom port can be supplied using the `PORT` environment variable.
+
+## Environments
+There are 4 different environment profiles. [The environment should always be explicitly specified](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/environments?view=aspnetcore-2.1).
+
+### Production
+_// TODO_
+
+### Staging
+The staging profile is the same as dev, but uses a publicly-accessible database with SQL authentication. This is the profile to be used with Cloud9 and Heroku. It is meant to make sure that the application is not dependent on the specifics of a given workstation.
+
+An instance of a Staging deployment is always accessible on [Heroku](https://infobase-staging.herokuapp.com/Strata).
+
+### Development
+The development profile is the profile meant for active development. It features all available logging and uses the network database.
