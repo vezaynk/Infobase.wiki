@@ -67,7 +67,7 @@ Typically, the data we work with is produced in Microsoft Excel format. The SQL 
 One method to work around it is to first import the excel file into an Access Database and then import the Access Database through the import tool. 
 
 ## Normalize Data
-Produce the database tables as outlined on the [[Database]] page. This may be facilitated using the existing [Database Import Scripts](https://github.com/knyzorg/Infobase/tree/master/SQL%20Scripts/PASS).
+Produce the database tables as outlined on the [[Database Architecture]] page. This may be facilitated using the existing [Database Import Scripts](https://github.com/knyzorg/Infobase/tree/master/SQL%20Scripts/PASS).
 
 # Running
 Finally, run `dotnet run` or use the Visual Studio debugger to run the application. It will be accessible on `http://localhost:8080`.
