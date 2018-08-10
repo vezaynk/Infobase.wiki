@@ -11,7 +11,7 @@ The above visual may not be immediately helpful, but it will be a good reference
 # Hierarchical Relationships
 ![Hierarchy](https://i.imgur.com/PFrTHQd.png)
 
-The first relationship, and the most important one is the hierarchical one. A single Activity contains multiple Indicator Groups, each of which contain a Life Course and so on until we reach the lowest possible unit. Each given element has a single parent and one or more children (except the extremes, obviously); this is commonly understood was a 1-M (One-to-Many) relationship.
+The first relationship, and the most important one is the hierarchical one. A single Activity contains multiple Indicator Groups, each of which contain a Life Course and so on until we reach the lowest possible unit. Each given element has a single parent and one or more children (except the extremes, obviously); this is commonly understood as a 1-M (One-to-Many) relationship.
 
 # Translation Relationships
 ![Translations](https://i.imgur.com/7PqpeQJ.png)
