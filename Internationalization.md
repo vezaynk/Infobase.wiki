@@ -65,7 +65,7 @@ Hello\superscript{world}
 ```
 
 ```html
-Hello<sup>world</sup>
+<span>Hello<sup>world</sup></span>
 ```
 
 While it is conceptually inspired by LaTeX, it does not attempt to implement the spec. Nothing similar has been needed on the front-end.
