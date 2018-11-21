@@ -483,4 +483,6 @@ The first table would be stored exactly as you see it while the latter would be 
 </tbody>
 </table>
 
+Each point also features a _Display_ property which is either 0, 1 or 2: 1 means it is a total population average within the strata (the horizontal line across the bars), 2 means that it is the population average across the measure (Displayed in Quick Stats) as well as naturally being the average within its strata.
+
 The "Info" columns can in effect be any number of columns, they are usually used to store purely numeric data.
