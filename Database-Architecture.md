@@ -27,6 +27,7 @@ Roughly speaking, the Translations table would look as follows:
 <tr>
 <th>TranslationId</th>
 <th>LanguageCode</th>
+<td>Type</td>
 <th>Text</th>
 </tr>
 </thead>
@@ -34,27 +35,31 @@ Roughly speaking, the Translations table would look as follows:
 <tr>
 <td>1</td>
 <td>EN</td>
+<td>Datatool</td>
 <td>Hello World</td>
 </tr>
 <tr>
 <td>2</td>
 <td>FR</td>
+<td>Datatool</td>
 <td>Bonjour Monde</td>
 </tr>
 <tr>
 <td>3</td>
 <td>EN</td>
+<td>Datatool</td>
 <td>Goodbye</td>
 </tr>
 <tr>
 <td>4</td>
 <td>FR</td>
+<td>Datatool</td>
 <td>Au Revoir</td>
 </tr>
 </tbody>
 </table>
 
-And would be leveraged using a join table for every property needing a translation (anything except numbers, really).
+And would be leveraged using a join table for every property needing a translation (anything except numbers, really). The `Type` column is there to distinguish between variations of the same attribute. For example, the _Quick Stats_ page wants to display "Hello", while the Data tool would want to display "Good day". Separating these into separate attributes proves painful when pushed to the front-end by requiring it to work with inconsistent data. 
 
 <table>
 <thead>
@@ -107,9 +112,9 @@ The default columns are constructed such that the Measure receives the ID of the
 
 This system is able to either guarantee that there is no dead end node in the graph or to provide a clear path from any level to the bottom-most without wasting queries. 
 
-# From Table to Graph
+# From Table to Graph (To Third Normal Form)
 
-The process to go from a table to a graph-like structure requires something more than simple normalization. Essentially, the table has to be cut up and have all set-specific info joined together. It is not a simple concept to explain a table visuals help immensely:
+The process to go from a table to a graph-like structure requires something more than simple normalization. Essentially, the table has to be cut up and have all set-specific info joined together. It is not a simple concept to explain and table visuals help immensely:
 
 > Large contents, click to expand
 
