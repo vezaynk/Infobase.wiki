@@ -27,7 +27,7 @@ Roughly speaking, the Translations table would look as follows:
 <tr>
 <th>TranslationId</th>
 <th>LanguageCode</th>
-<td>Type</td>
+<th>Type</th>
 <th>Text</th>
 </tr>
 </thead>
