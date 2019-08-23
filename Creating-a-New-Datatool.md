@@ -365,3 +365,31 @@ public string ColDataBreakdowns { get; set; }
 [Filter(4)]
 public string ColDisaggregation { get; set; }
 ```
+
+The text can and should be modified to reflect the desired label for each dropdown for each language.
+
+# Marking Additional Information
+
+There is some additional information you may wish to display in one of two sections, the measure description table or the notes section. This is done using the `[ShowOn(...)]` attribute notation. While this can be done for any number of properties, we will only do it for three for sake of example.
+
+```cs
+[Text("Additional Remarks", "en-ca")]
+[Text("Additional Remarks", "fr-ca")]
+[CSVColumn("Additional Remarks")]
+[ShowOn(TextAppearance.Notes)]
+public string ColAdditionalRemarks { get; set; }
+
+[Text("Population", "en-ca")]
+[Text("Population", "fr-ca")]
+[CSVColumn("Population")]
+[ShowOn(TextAppearance.MeasureDescription)]
+public string ColPopulation { get; set; }
+
+[Text("Data Source", "en-ca")]
+[Text("Data Source", "fr-ca")]
+[CSVColumn("Data Source")]
+[ShowOn(TextAppearance.MeasureDescription | TextAppearance.Notes)] // Displays for both. You probably shouldn't do this, but you can.
+public string ColDataSource { get; set; }
+```
+
+Once that is completed to your liking, we can move on to generating the models.
