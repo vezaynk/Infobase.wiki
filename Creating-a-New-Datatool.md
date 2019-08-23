@@ -1,4 +1,3 @@
-# Creating a New Datatool
 Creating a data tool is a relatively straight-forward process, as long as it is done properly without trying to do something which the tool was not designed for.
 For the purposes of simplicity, this document will outline the process to create a new data tool in full. The data tool will be CMSIF. The end-result produced by this guide is likely to not be the desired result, but the information leading up to it will allow you to do it properly.
 
@@ -250,6 +249,7 @@ namespace Models.Contexts.CMSIF {
 </code></pre>
 </details>
 
+# Deriving Data
 Notice how each property mirrors a column of the CSV. Whenever you wish to do a derived computation, you are free to use any field on that row. For example, if we wanted to derive the a new property which puts together the additional remarks and the source, it would be as simple as adding a new property:
 
 ```cs
@@ -271,4 +271,97 @@ public double? PointAverage => double.TryParse(ColPercent, out var result) ? res
 public double? PointUpper => double.TryParse(ColCIUpper95, out var result) ? result : (double?)null;
 [PointLower]
 public double? PointLower => double.TryParse(ColCILow95, out var result) ? result : (double?)null;
+```
+
+The top section of the file should point to, order derive data using the other available columns. The end result should look similar to this:
+
+```cs
+// This file was written by a tool
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Models.Metadata;
+using System.ComponentModel.DataAnnotations;
+
+namespace Models.Contexts.CMSIF {
+    public class Master {
+        
+        /*** SNIP ***/
+
+        /** Modify below to resolve to valid data. These can also be adjusted from the generated models if you want them to be derived later **/
+        [Title]
+        public string Title => null;
+        [CVInterpretation]
+        public int CVInterpretation => int.Parse(ColCVInterpretation);
+        [CVValue]
+        public double? CVValue => double.TryParse(ColCV, out var result) ? result : (double?)null;
+        [CVRangeUpper]
+        public double? CVRangeUpper => null;
+        [CVRangeLower]
+        public double? CVRangeLower => null;
+        [PointAverage]
+        public double? PointAverage => double.TryParse(ColPercent, out var result) ? result : (double?)null;
+        [PointUpper]
+        public double? PointUpper => double.TryParse(ColCIUpper95, out var result) ? result : (double?)null;
+        [PointLower]
+        public double? PointLower => double.TryParse(ColCILow95, out var result) ? result : (double?)null;
+        [UnitShort]
+        public string UnitShort => ColLabel;
+        [UnitLong]
+        public string UnitLong => ColLabel;
+        [DataLabelTable]
+        public string DataLabelTable => ColDisaggregation;
+        [DataLabelChart]
+        public string DataLabelChart => ColDisaggregation;
+        [Aggregator]
+        public bool Aggregator => false;
+        [Include]
+        public bool Include => true;
+
+
+        /** Modify below to mark filters with their levels and text to display**/
+        /*** SNIP ***/
+        
+    }
+}
+```
+
+Bring your attention to the `CVRangeUpper`. The `CVRangeUpper` is not available in the CMSIF dataset as of writing. However, the `?` next to the type means it is Nullable, and therefore okay to omit. Meanwhile, the `Title` points to null as well. This is semantically okay as strings are inherently nullable, but it is not ommittable insofar as the data tool is concerned. The reason we will leave it as null is because we will derive the title in the models later.
+
+# Marking Filters
+Each data tool features "filters". They are the dropdowns featured on the left side of the data tool page. You need to indicate what they are within the master entity using the `[Filer(n)]` notation. `[Filter(0)]` is the top level filter, `[Filter(1)]` is the second filter, and so on. The last filter will be used to identify the individual points on the chart. You need have at least 3 in total.
+
+I have marked the filters as follows:
+
+```cs
+[Text("Domain", "en-ca")]
+[Text("Domain", "fr-ca")]
+[CSVColumn("Domain")]
+[Filter(0)]
+public string ColDomain { get; set; }
+
+[Text("Indicator", "en-ca")]
+[Text("Indicator", "fr-ca")]
+[CSVColumn("Indicator")]
+[Filter(1)]
+public string ColIndicator { get; set; }
+
+[Text("Measure", "en-ca")]
+[Text("Measure", "fr-ca")]
+[CSVColumn("Measures")]
+[Filter(2)]
+public string ColMeasures { get; set; }
+
+[Text("Data Breakdown", "en-ca")]
+[Text("Data Breakdown", "fr-ca")]
+[CSVColumn("Data Breakdowns")]
+[Filter(3)]
+public string ColDataBreakdowns { get; set; }
+
+[Text("Disaggregation", "en-ca")]
+[Text("Disaggregation", "fr-ca")]
+[CSVColumn("Disaggregation")]
+[Filter(4)]
+public string ColDisaggregation { get; set; }
 ```
