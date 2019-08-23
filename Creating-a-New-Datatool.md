@@ -392,4 +392,29 @@ public string ColPopulation { get; set; }
 public string ColDataSource { get; set; }
 ```
 
-Once that is completed to your liking, we can move on to generating the models.
+Once that is completed to your liking, we can move on to generating the models. 
+
+# Working with the Models
+
+Models file will often get generated correctly the first time. Notice the `[BindToMaster(...)]` attribute notation. If a property is annotated with it, it will get its data from the master entity and cannot derive data. If you wish to replace it with derived data, you must remove the annotation. Lets do exactly that for the Title property:
+
+```cs
+// Before
+[Title]
+[Text("en-ca")]
+[BindToMaster("Title")]
+public string TitleEn { get; set; }
+[Title]
+[TranslateProperty("TitleEn")]
+[Text("en-fr")]
+public string TitleFr { get; set; }
+// After
+[Title]
+[Text("en-ca")]
+public string TitleEn => $"{ColDataBreakdownsNameEn}, by {UnitLongEn}";
+[Title]
+[Text("en-fr")]
+public string TitleFr => $"{ColDataBreakdownsNameFr}, by {UnitLongFr}";
+```
+
+You may have also noticed the `[TranslateProperty(...)]` notation. This notation directs the import tool in retriving the source text to translate in order to compute a property. It should be removed from derived properties. Refer to appropriate documentation for this use-case.
