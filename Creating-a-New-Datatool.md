@@ -424,5 +424,7 @@ You can further revise all attributes and properties at this phase to your likin
 Once satisfied, press enter to continue.
 
 # Data Loading
-
 After the above has been completed, the tool should automatically begin loading the data into the database using the connectionstring you supplied at the start. If the connection fails, use the `--load` argument instead of the `--generate` argument in order to not needlessly go through the generation process again.
+
+# Testing Data Tool
+In order to test the data tool, you will need to write some Razor views. Copy-paste the existing sample views folder and rename it in order to match the name of your dataset.
