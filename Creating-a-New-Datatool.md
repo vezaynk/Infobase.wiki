@@ -418,3 +418,11 @@ public string TitleFr => $"{ColDataBreakdownsNameFr}, by {UnitLongFr}";
 ```
 
 You may have also noticed the `[TranslateProperty(...)]` notation. This notation directs the import tool in retriving the source text to translate in order to compute a property. It should be removed from derived properties. Refer to appropriate documentation for this use-case.
+
+You can further revise all attributes and properties at this phase to your liking without needing to go through the generation process again.
+
+Once satisfied, press enter to continue.
+
+# Data Loading
+
+After the above has been completed, the tool should automatically begin loading the data into the database using the connectionstring you supplied at the start. If the connection fails, use the `--load` argument instead of the `--generate` argument in order to not needlessly go through the generation process again.
